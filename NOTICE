@@ -1,0 +1,47 @@
+OhMyRules 第三方数据与许可
+
+SukkaW/Surge
+https://github.com/SukkaW/Surge#license
+
+OhMyRules 对 Sukka 的规则进行筛选、去重、格式转换和重新编译。
+除下述中国 IPv4 数据外，Sukka 规则按 AGPL-3.0 分发，全文见 LICENSE。
+
+中国 IPv4 规则（List/ip/china_ip.conf）
+https://ruleset.skk.moe/List/ip/china_ip.conf
+
+原始 IPv4 数据由 Misaka Network, Inc. 提供，经 Sukka 补充和调整。
+OhMyRules 对该文件进行清洗、去重并更新文件头，生成 loon/ip/china_ip.list
+和 surge/ip/china_ip.list。这两份衍生文件沿用署名—相同方式共享 2.0
+通用许可（CC BY-SA 2.0）。
+https://creativecommons.org/licenses/by-sa/2.0/
+
+GeoSite 专项域名
+https://github.com/v2fly/domain-list-community
+https://github.com/MetaCubeX/meta-rules-dat
+
+专项域名来自 v2fly/domain-list-community。OhMyRules 从 MetaCubeX 构建的
+geosite.dat 中提取指定分类，按属性筛选、去重并转换为文本规则。
+MetaCubeX 构建工具的 GPL-3.0 许可见上游仓库。
+https://github.com/MetaCubeX/meta-rules-dat/blob/master/LICENSE
+
+MIT License
+
+Copyright (c) 2018-2019 V2Ray
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

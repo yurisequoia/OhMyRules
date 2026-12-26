@@ -64,5 +64,4 @@ python -B -m scripts.build
 ## 来源和许可
 
 - 构建工具沿用 [Rules](https://github.com/yurisequoia/Rules) 和 [Geosite](https://github.com/yurisequoia/Geosite) 的处理逻辑，项目采用 [AGPL-3.0](LICENSE)。
-- [SukkaW/Surge](https://github.com/SukkaW/Surge#license) 的规则经过筛选、去重、格式转换和重新编译。上游标明 `List/ip/china_ip.conf` 采用 [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)，其 IPv4 数据来自 Misaka Network, Inc. 并经 Sukka 补充调整。相应衍生文件沿用该许可。其余 Sukka 规则按上游 AGPL-3.0 分发。
-- 专项域名由 [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) 构建，来自 [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community)。保留 [MetaCubeX 许可](LICENSES/meta-rules-dat.txt) 与 [V2Ray MIT 许可](LICENSES/domain-list-community.txt)。
+- 感谢 Sukka、Misaka Network、MetaCubeX 和 v2fly 社区提供规则与数据。第三方署名、中国 IPv4 规则的 CC BY-SA 2.0 声明及 MIT 许可全文见 [NOTICE](NOTICE)。
