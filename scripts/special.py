@@ -1,4 +1,4 @@
-"""Extract selected MetaCubeX GeoSite categories as classical rule lists."""
+"""Extract selected MetaCubeX GeoSite categories for Loon and Surge."""
 
 from pathlib import Path
 
@@ -99,7 +99,7 @@ def generate(dat_path: Path, staging_root: Path) -> None:
             raise ValueError(f"missing or empty GeoSite category {source}")
         outputs[stem] = "\n".join(sorted(rules)) + "\n"
 
-    for client in ("loon", "mihomo", "surge"):
+    for client in ("loon", "surge"):
         folder = staging_root / client / "geosite"
         folder.mkdir(parents=True, exist_ok=True)
         for stem, body in outputs.items():

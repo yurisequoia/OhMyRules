@@ -54,8 +54,9 @@ class SpecialTests(unittest.TestCase):
             "alibaba": both,
             "kaspersky": b"DOMAIN-SUFFIX,example.org\n",
         }
-        self.assertEqual(len(list(self.root.rglob("*.list"))), 15)
-        for client in ("loon", "mihomo", "surge"):
+        self.assertFalse((self.root / "mihomo").exists())
+        self.assertEqual(len(list(self.root.rglob("*.list"))), 2 * len(expected))
+        for client in ("loon", "surge"):
             for name, body in expected.items():
                 path = self.root / client / "geosite" / f"{name}.list"
                 self.assertEqual(path.read_bytes(), body)

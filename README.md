@@ -11,9 +11,9 @@
 | `{loon,mihomo,surge}/domainset/*.list` | Loon 使用 DOMAIN 或 DOMAIN-SUFFIX，Mihomo 使用 domain/text，Surge 使用 DOMAIN-SET |
 | `{loon,mihomo,surge}/non_ip/*.list` | 无需解析 IP 的规则 |
 | `{loon,mihomo,surge}/ip/*.list` | IP 和 ASN 规则。Mihomo 的 china_ip、china_ip_ipv6 使用 ipcidr/text，其余使用 classical/text |
-| `{loon,mihomo,surge}/geosite/*.list` | 从 GeoSite 提取的专项规则，Mihomo 使用 classical/text |
+| `{loon,surge}/geosite/*.list` | 为 Loon 和 Surge 提取的 GeoSite 专项规则 |
 
-例如 [Loon PayPal](https://raw.githubusercontent.com/yurisequoia/OhMyRules/master/loon/geosite/paypal.list)、[Mihomo 游戏下载](https://raw.githubusercontent.com/yurisequoia/OhMyRules/master/mihomo/geosite/game-download-cn.list)、[Surge CDN](https://raw.githubusercontent.com/yurisequoia/OhMyRules/master/surge/domainset/cdn.list)。
+例如 [Loon PayPal](https://raw.githubusercontent.com/yurisequoia/OhMyRules/master/loon/geosite/paypal.list)、[Mihomo CDN](https://raw.githubusercontent.com/yurisequoia/OhMyRules/master/mihomo/domainset/cdn.list)、[Surge CDN](https://raw.githubusercontent.com/yurisequoia/OhMyRules/master/surge/domainset/cdn.list)。
 
 主规则采用 [SukkaW/Surge](https://github.com/SukkaW/Surge) 的 [发布仓库](https://github.com/SukkaLab/ruleset.skk.moe)。按上游 README 的业务顺序引用，域名规则排在 IP、ASN 和 GEOIP 规则之前。专项规则是否启用、优先级和目标策略由各客户端决定。
 
@@ -21,7 +21,9 @@
 
 [MetaCubeX 完整版 GeoSite](https://github.com/MetaCubeX/meta-rules-dat) 提供以下分类。修改 [CATEGORIES](scripts/special.py) 可以添加分类。提取时保留精确、后缀、关键词匹配的区别，按属性筛选后去重。选中的规则遇到不支持的类型会中止构建。
 
-| 文件名 | 上游分类 |
+Mihomo 直接用原生 `GEOSITE` 匹配下表分类，包含 `@cn` 属性筛选。GeoIP 由内核读取 MMDB 或 DAT。仓库保留 Sukka 提供的 Mihomo 域名和 IP 规则，不为 Mihomo 生成 GeoSite 或 GeoIP 文本副本。
+
+| Loon / Surge 文件名 | GeoSite 分类 |
 | --- | --- |
 | `paypal.list` | `paypal` |
 | `binance.list` | `binance` |
