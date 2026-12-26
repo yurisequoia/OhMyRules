@@ -20,7 +20,7 @@ SUKKA = (
     "https://github.com/SukkaLab/ruleset.skk.moe/archive/refs/heads/master.zip",
     "https://gitlab.com/SukkaW/ruleset.skk.moe/-/archive/master/ruleset.skk.moe-master.zip",
 )
-META = "https://github.com/MetaCubeX/meta-rules-dat/releases/latest/download/geosite.dat"
+GEOSITE_URL = "https://github.com/Loyalsoldier/v2ray-rules-dat/releases/latest/download/geosite.dat"
 LISTS = {
     "domainset": "apple_cdn cdn download game-download reject speedtest",
     "non_ip": (
@@ -92,8 +92,8 @@ def fetch(folder: Path) -> None:
             if url == SUKKA[-1]:
                 raise
             print(f"Sukka primary unavailable ({exc}), trying mirror")
-    download(META, folder / "geosite.dat")
-    download(META + ".sha256sum", folder / "geosite.dat.sha256sum")
+    download(GEOSITE_URL, folder / "geosite.dat")
+    download(GEOSITE_URL + ".sha256sum", folder / "geosite.dat.sha256sum")
 
 
 def digest(path: Path) -> str:
@@ -103,10 +103,10 @@ def digest(path: Path) -> str:
 
 def prepare(inputs: Path, stage: Path, root: Path) -> dict:
     dat = inputs / "geosite.dat"
-    meta_hash = digest(dat)
+    geosite_hash = digest(dat)
     expected = (inputs / "geosite.dat.sha256sum").read_text("ascii").split()
-    if not expected or expected[0].lower() != meta_hash:
-        raise ValueError("MetaCubeX geosite.dat checksum mismatch")
+    if not expected or expected[0].lower() != geosite_hash:
+        raise ValueError("Loyalsoldier geosite.dat checksum mismatch")
     archive = inputs / "sukka.zip"
     snapshot, revision = read_snapshot(archive)
     special.generate(dat, stage, root / "geosite.yaml")
@@ -128,8 +128,8 @@ def prepare(inputs: Path, stage: Path, root: Path) -> dict:
     convert.compile_dat(stage / "data", binary)
     checksum = digest(binary)
     (dist / "ohmyrules.dat.sha256").write_text(f"{checksum}  ohmyrules.dat\n", encoding="ascii", newline="\n")
-    summary.update(sukka_commit=revision, sukka_sha256=digest(archive), meta_sha256=meta_hash,
-                   dat_sha256=checksum)
+    summary.update(sukka_commit=revision, sukka_sha256=digest(archive),
+                   loyalsoldier_sha256=geosite_hash, dat_sha256=checksum)
     (dist / "sources.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     return summary
 

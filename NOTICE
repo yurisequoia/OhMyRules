@@ -17,12 +17,12 @@ https://creativecommons.org/licenses/by-sa/2.0/
 
 GeoSite 专项域名
 https://github.com/v2fly/domain-list-community
-https://github.com/MetaCubeX/meta-rules-dat
+https://github.com/Loyalsoldier/v2ray-rules-dat
 
-专项域名来自 v2fly/domain-list-community。OhMyRules 从 MetaCubeX 构建的
-geosite.dat 中提取指定分类，按属性筛选、去重并转换为文本规则。
-MetaCubeX 构建工具的 GPL-3.0 许可见上游仓库。
-https://github.com/MetaCubeX/meta-rules-dat/blob/master/LICENSE
+Loyalsoldier 基于 v2fly/domain-list-community 构建 geosite.dat。
+OhMyRules 从中提取指定分类，按属性筛选、去重并转换为 Loon 和 Surge 文本规则。
+Loyalsoldier/v2ray-rules-dat 项目的 GPL-3.0 许可见上游仓库。
+https://github.com/Loyalsoldier/v2ray-rules-dat/blob/master/LICENSE
 
 MIT License
 

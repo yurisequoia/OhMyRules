@@ -1,4 +1,4 @@
-"""Extract selected MetaCubeX GeoSite categories for Loon and Surge."""
+"""Extract selected Loyalsoldier GeoSite categories for Loon and Surge."""
 
 import re
 from pathlib import Path
