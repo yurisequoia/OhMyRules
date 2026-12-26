@@ -19,17 +19,18 @@
 
 ### 专项规则
 
-[MetaCubeX 完整版 GeoSite](https://github.com/MetaCubeX/meta-rules-dat) 提供以下分类。修改 [CATEGORIES](scripts/special.py) 可以添加分类。提取时保留精确、后缀、关键词匹配的区别，按属性筛选后去重。选中的规则遇到不支持的类型会中止构建。
+Loon 和 Surge 的专项列表由根目录的 [geosite.yaml](geosite.yaml) 控制。以后只需编辑这一个文件，推送到 `master` 即触发构建。例如要提取 Steam 全部域名和其中带 `@cn` 属性的域名，可添加两行。
 
-Mihomo 直接用原生 `GEOSITE` 匹配下表分类，包含 `@cn` 属性筛选。GeoIP 由内核读取 MMDB 或 DAT。仓库保留 Sukka 提供的 Mihomo 域名和 IP 规则，不为 Mihomo 生成 GeoSite 或 GeoIP 文本副本。
+```yaml
+steam: steam
+steam-cn: steam@cn
+```
 
-| Loon / Surge 文件名 | GeoSite 分类 |
-| --- | --- |
-| `paypal.list` | `paypal` |
-| `binance.list` | `binance` |
-| `game-download-cn.list` | `category-game-platforms-download@cn` |
-| `alibaba.list` | `alibaba` |
-| `kaspersky.list` | `kaspersky` |
+文件使用单层 YAML 映射，每行一项，冒号后留空格，支持空行和 `#` 注释。左侧是文件名，省略 `.list`，使用小写英文、数字、连字符和下划线，以字母或数字开头。右侧是 [MetaCubeX 完整版 GeoSite](https://github.com/MetaCubeX/meta-rules-dat) 分类，可选一个属性。示例中的第二行会生成 `loon/geosite/steam-cn.list` 和 `surge/geosite/steam-cn.list`。
+
+构建保留精确域名、后缀和关键词匹配，筛选后去重。清单为空、输出名重复、分类缺失、筛选无结果或所选规则含不支持的类型（如正则）时，构建会中止。改名或删除条目后，下次成功构建会清理对应的旧生成文件，记得同步调整客户端订阅。
+
+Mihomo 直接用原生 `GEOSITE` 匹配分类，包含 `@cn` 属性筛选。GeoIP 由内核读取 MMDB 或 DAT。仓库保留 Sukka 提供的 Mihomo 域名和 IP 规则，不为 Mihomo 生成 GeoSite 或 GeoIP 文本副本。
 
 ### Xray
 

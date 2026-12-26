@@ -12,7 +12,7 @@ from pathlib import Path
 from zipfile import ZipFile, BadZipFile
 
 from scripts import convert, special
-from scripts.update_metadata import update_metadata
+from scripts.update_metadata import LAST_UPDATE, TOTAL_RULES, update_metadata
 
 ROOT = Path(__file__).resolve().parents[1]
 CLIENTS = ("loon", "mihomo", "surge")
@@ -109,7 +109,7 @@ def prepare(inputs: Path, stage: Path, root: Path) -> dict:
         raise ValueError("MetaCubeX geosite.dat checksum mismatch")
     archive = inputs / "sukka.zip"
     snapshot, revision = read_snapshot(archive)
-    special.generate(dat, stage)
+    special.generate(dat, stage, root / "geosite.yaml")
     timestamp = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M:%S CST").encode()
     for client in CLIENTS:
         for name in FILES:
@@ -139,6 +139,23 @@ def publish(stage: Path, root: Path) -> None:
     backups = stage / "backups"
     changes = []
     try:
+        # Retire removed or renamed categories with the same rollback as replacements.
+        for client in special.CLIENTS:
+            folder = Path(client) / "geosite"
+            if not (stage / folder).is_dir():
+                continue
+            for old in (root / folder).glob("*.list"):
+                if (stage / folder / old.name).exists() or not old.is_file() or old.is_symlink():
+                    continue
+                with old.open("rb") as stream:
+                    if not (stream.readline().startswith(LAST_UPDATE)
+                            and stream.readline().startswith(TOTAL_RULES)):
+                        continue
+                backup = backups / folder / old.name
+                backup.parent.mkdir(parents=True, exist_ok=True)
+                old.replace(backup)
+                changes.append((old, backup))
+
         for folder in (*CLIENTS, "dist"):
             for src in sorted((stage / folder).rglob("*")):
                 if not src.is_file():

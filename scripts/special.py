@@ -1,16 +1,34 @@
 """Extract selected MetaCubeX GeoSite categories for Loon and Surge."""
 
+import re
 from pathlib import Path
 
 
-CATEGORIES = {
-    "paypal": "paypal",
-    "binance": "binance",
-    "game-download-cn": "category-game-platforms-download@cn",
-    "alibaba": "alibaba",
-    "kaspersky": "kaspersky",
-}
+CLIENTS = ("loon", "surge")
 RULE_TYPES = {0: "DOMAIN-KEYWORD", 2: "DOMAIN-SUFFIX", 3: "DOMAIN"}
+
+
+def load_categories(path: Path) -> dict[str, str]:
+    """Read a flat YAML mapping of simple names, one entry per line."""
+    categories = {}
+    for number, line in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1):
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        match = re.fullmatch(
+            r"""(['"]?)([a-z0-9][a-z0-9_-]*)\1 *: +"""
+            r"""(['"]?)([a-zA-Z0-9][a-zA-Z0-9_.!-]*(?:@[a-zA-Z0-9_.!-]+)?)\3"""
+            r"""(?: +#.*)? *""",
+            line,
+        )
+        if not match:
+            raise ValueError(f"{path}:{number}: expected filename: category[@attribute]")
+        stem, source = match[2], match[4].lower()
+        if stem in categories:
+            raise ValueError(f"{path}:{number}: duplicate output name {stem}")
+        categories[stem] = source
+    if not categories:
+        raise ValueError(f"{path}: no GeoSite categories configured")
+    return categories
 
 
 def _fields(data: bytes):
@@ -72,8 +90,9 @@ def _rule(data: bytes, attribute: str) -> str | None:
     return f"{RULE_TYPES[kind]},{value}"
 
 
-def generate(dat_path: Path, staging_root: Path) -> None:
-    wanted = {source.partition("@")[0] for source in CATEGORIES.values()}
+def generate(dat_path: Path, staging_root: Path, config: Path) -> None:
+    categories = load_categories(config)
+    wanted = {source.partition("@")[0] for source in categories.values()}
     groups = {}
     for number, site in _fields(dat_path.read_bytes()):
         if number != 1:
@@ -91,7 +110,7 @@ def generate(dat_path: Path, staging_root: Path) -> None:
             groups[name] = domains
 
     outputs = {}
-    for stem, source in CATEGORIES.items():
+    for stem, source in categories.items():
         name, _, attribute = source.partition("@")
         rules = {_rule(domain, attribute) for domain in groups.get(name, [])}
         rules.discard(None)
@@ -99,7 +118,7 @@ def generate(dat_path: Path, staging_root: Path) -> None:
             raise ValueError(f"missing or empty GeoSite category {source}")
         outputs[stem] = "\n".join(sorted(rules)) + "\n"
 
-    for client in ("loon", "surge"):
+    for client in CLIENTS:
         folder = staging_root / client / "geosite"
         folder.mkdir(parents=True, exist_ok=True)
         for stem, body in outputs.items():

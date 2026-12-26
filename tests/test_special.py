@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.special import generate
+from scripts.special import generate, load_categories
 
 
 def field(number, data):
@@ -26,14 +26,9 @@ CN = field(3, field(1, "cn") + b"\x10\x01")
 OTHER = field(3, field(1, "!cn"))
 
 
-def fixture(game=EXACT + CN + OTHER, last=SUFFIX):
-    return (
-        site("PAYPAL", SUFFIX, EXACT, SUFFIX)
-        + site("BINANCE", field(2, "keyword"))
-        + site("CATEGORY-GAME-PLATFORMS-DOWNLOAD", game, SUFFIX + OTHER)
-        + site("ALIBABA", SUFFIX + CN, EXACT + OTHER)
-        + site("KASPERSKY", last)
-    )
+def fixture(tagged=EXACT + CN + OTHER, other=SUFFIX):
+    return (site("EXAMPLE", tagged, SUFFIX + OTHER, SUFFIX + OTHER)
+            + site("OTHER", other, field(2, "keyword")))
 
 
 class SpecialTests(unittest.TestCase):
@@ -42,17 +37,16 @@ class SpecialTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.dat = Path(temp.name) / "geosite.dat"
         self.root = Path(temp.name) / "stage"
+        self.config = Path(temp.name) / "geosite.yaml"
+        self.config.write_text("all: example\nsubset: example@cn\nmixed: other\n", encoding="utf-8")
 
     def test_output(self):
         self.dat.write_bytes(fixture())
-        generate(self.dat, self.root)
-        both = b"DOMAIN,host.example.org\nDOMAIN-SUFFIX,example.org\n"
+        generate(self.dat, self.root, self.config)
         expected = {
-            "paypal": both,
-            "binance": b"DOMAIN-KEYWORD,keyword\n",
-            "game-download-cn": b"DOMAIN,host.example.org\n",
-            "alibaba": both,
-            "kaspersky": b"DOMAIN-SUFFIX,example.org\n",
+            "all": b"DOMAIN,host.example.org\nDOMAIN-SUFFIX,example.org\n",
+            "subset": b"DOMAIN,host.example.org\n",
+            "mixed": b"DOMAIN-KEYWORD,keyword\nDOMAIN-SUFFIX,example.org\n",
         }
         self.assertFalse((self.root / "mihomo").exists())
         self.assertEqual(len(list(self.root.rglob("*.list"))), 2 * len(expected))
@@ -61,15 +55,33 @@ class SpecialTests(unittest.TestCase):
                 path = self.root / client / "geosite" / f"{name}.list"
                 self.assertEqual(path.read_bytes(), body)
 
+    def test_editing_only_the_mapping_selects_new_outputs(self):
+        self.dat.write_bytes(fixture())
+        self.config.write_text(
+            "# comment\n\n'custom-name': \"EXAMPLE@CN\"  # filter\n", encoding="utf-8-sig"
+        )
+        generate(self.dat, self.root, self.config)
+        self.assertEqual(
+            {p.relative_to(self.root).as_posix() for p in self.root.rglob("*.list")},
+            {"loon/geosite/custom-name.list", "surge/geosite/custom-name.list"},
+        )
+
+    def test_invalid_mappings(self):
+        for text in ("# empty", "a: b\na: c", "../a: b", "a.list: b", "a:", "a: b@",
+                     "a: b@cn@us", "a: b\n  nested: c", "a: [b, c]", "a: 'b"):
+            with self.subTest(text=text), self.assertRaises(ValueError):
+                self.config.write_text(text, encoding="utf-8")
+                load_categories(self.config)
+
     def test_invalid_inputs_do_not_publish_partial_lists(self):
         for data in (
-            b"", b"\x80", fixture()[:-1], fixture(game=EXACT + OTHER),
-            fixture(last=b"\x08\x04" + field(2, "unknown")),
-            fixture(last=b"\x08\x01" + field(2, "regexp")),
-            fixture(last=field(2, "bad\nDOMAIN,injected")),
-            fixture() + site("paypal", EXACT),
+            b"", b"\x80", fixture()[:-1], fixture(tagged=EXACT + OTHER),
+            fixture(other=b"\x08\x04" + field(2, "unknown")),
+            fixture(other=b"\x08\x01" + field(2, "regexp")),
+            fixture(other=field(2, "bad\nDOMAIN,injected")),
+            fixture() + site("example", EXACT),
         ):
             with self.subTest(data=data), self.assertRaises(ValueError):
                 self.dat.write_bytes(data)
-                generate(self.dat, self.root)
+                generate(self.dat, self.root, self.config)
             self.assertFalse(self.root.exists())

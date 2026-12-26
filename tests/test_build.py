@@ -53,9 +53,28 @@ class BuildTests(unittest.TestCase):
         update_metadata(staged, dest, b"today")
         self.assertEqual(staged.read_bytes(), b"# Last Update: today\n# Total Rules: 2\nabc\ndef\n")
 
+    def test_publication_retires_only_generated_special_lists(self):
+        for client in ("loon", "surge"):
+            folder = self.root / client / "geosite"
+            folder.mkdir(parents=True)
+            staged = self.stage / client / "geosite"
+            staged.mkdir(parents=True)
+            (folder / "old.list").write_bytes(b"# Last Update: today\n# Total Rules: 1\nold\n")
+            (folder / "manual.list").write_bytes(b"manual\n")
+            (staged / "new.list").write_bytes(b"new\n")
+        build.publish(self.stage, self.root)
+        for client in ("loon", "surge"):
+            folder = self.root / client / "geosite"
+            self.assertFalse((folder / "old.list").exists())
+            self.assertEqual((folder / "manual.list").read_bytes(), b"manual\n")
+            self.assertEqual((folder / "new.list").read_bytes(), b"new\n")
+
     def test_publication_rolls_back_overwrites_and_new_files(self):
         for base in [self.stage, self.root]:
-            (base / "loon").mkdir()
+            (base / "loon/geosite").mkdir(parents=True)
+        retired = self.root / "loon/geosite/old.list"
+        original_list = b"# Last Update: yesterday\n# Total Rules: 1\nold\n"
+        retired.write_bytes(original_list)
         for name in ("a", "b", "c"):
             (self.stage / "loon" / name).write_bytes(b"new")
         for name in ("a", "c"):
@@ -69,6 +88,7 @@ class BuildTests(unittest.TestCase):
 
         with patch.object(Path, "replace", failing), self.assertRaises(OSError):
             build.publish(self.stage, self.root)
+        self.assertEqual(retired.read_bytes(), original_list)
         self.assertFalse((self.root / "loon/b").exists())
         for name in ("a", "c"):
             self.assertEqual((self.root / "loon" / name).read_bytes(), b"old")
