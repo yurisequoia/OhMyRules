@@ -1,5 +1,5 @@
-# Last Update: 2026-12-26 14:07:12 CST
-# Total Rules: 1971
+# Last Update: 2026-12-27 10:44:12 CST
+# Total Rules: 1970
 DOMAIN-SUFFIX,gcr.io
 DOMAIN,ghp.ci
 DOMAIN-SUFFIX,k8s.io
@@ -851,7 +851,6 @@ DOMAIN,mirror.wonchan.net
 DOMAIN,mirror.xtom.com.hk
 DOMAIN,mirror.yuki.net.uk
 DOMAIN,mirror2.krfoss.org
-DOMAIN,mirrors.aliyun.com
 DOMAIN,mirrors.bloomu.edu
 DOMAIN,mirrors.coreix.net
 DOMAIN-SUFFIX,mirrors.dotsrc.org

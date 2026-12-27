@@ -1,5 +1,5 @@
-# Last Update: 2026-12-26 14:07:12 CST
-# Total Rules: 3615
+# Last Update: 2026-12-27 10:44:12 CST
+# Total Rules: 3617
 DOMAIN-SUFFIX,fast.com
 DOMAIN,fastme.ir
 DOMAIN-SUFFIX,nperf.net
@@ -1604,6 +1604,7 @@ DOMAIN,speedtest2.digimobil.es
 DOMAIN,speedtest2.il.mycci.net
 DOMAIN,speedtest2.openfiber.it
 DOMAIN,speedtest2.pa.mycci.net
+DOMAIN,speedtest2.poohslab.xyz
 DOMAIN,speedtest3nl.quickqc.nl
 DOMAIN,speedtest4.digimobil.es
 DOMAIN,speedtest5.fybercom.net
@@ -3183,6 +3184,7 @@ DOMAIN,speedtest.isplinkdigital.com.br
 DOMAIN,speedtest.japanettelecom.com.br
 DOMAIN,speedtest.joshicommunication.in
 DOMAIN,speedtest.kc2.everfastfiber.com
+DOMAIN,speedtest.makscommunications.in
 DOMAIN,speedtest.peariverbroadband.com
 DOMAIN,speedtest.pinguimtelecom.net.br
 DOMAIN,speedtest.saidnettelecom.com.br

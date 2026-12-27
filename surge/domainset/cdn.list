@@ -1,5 +1,5 @@
-# Last Update: 2026-12-26 14:07:12 CST
-# Total Rules: 4704
+# Last Update: 2026-12-27 10:44:12 CST
+# Total Rules: 4707
 0x0.st
 eep.io
 .esm.sh
@@ -1554,6 +1554,7 @@ data.osmand.net
 dims.apnews.com
 .divio-media.net
 dl.airdroid.com
+.elfsightcdn.com
 embed.twitch.tv
 es.pinkbike.org
 eu1.hamreus.com
@@ -2997,6 +2998,7 @@ media-cdn.factba.se
 media.breitbart.com
 media.crazyshit.com
 media.glassdoor.com
+media.jewelfeed.com
 media.karousell.com
 media.newyorker.com
 media.shopimind.com
@@ -3120,6 +3122,7 @@ assets-fe.change.org
 assets-v2.i-scmp.com
 assets.bitwarden.com
 assets.cloudpilot.ai
+assets.coderabbit.ai
 assets.coingecko.com
 assets.dnsfilter.com
 assets.endorsely.com
