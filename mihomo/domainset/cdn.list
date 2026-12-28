@@ -1,5 +1,5 @@
-# Last Update: 2026-12-27 10:44:12 CST
-# Total Rules: 4707
+# Last Update: 2026-12-28 11:06:44 CST
+# Total Rules: 4711
 0x0.st
 eep.io
 +.esm.sh
@@ -829,6 +829,7 @@ auth.split.io
 +.awsstatic.com
 badge.fury.io
 +.bbystatic.com
++.bgbstatic.com
 +.bigcontent.io
 +.bitgetimg.com
 +.bnbstatic.com
@@ -1143,6 +1144,7 @@ cdn.icomoon.io
 cdn.inviter.co
 cdn.ipwhois.io
 cdn.jitbit.com
+cdn.jjdsn.site
 cdn.kinsta.com
 cdn.logbase.io
 cdn.masto.host
@@ -1597,6 +1599,7 @@ img.177pica.com
 img.appledb.dev
 img.apponic.com
 img.freepik.com
+img.gurenla.com
 img.javynow.com
 img.logokit.com
 img.ltyears.com
@@ -3113,6 +3116,7 @@ widget.usepylon.com
 widget.usersnap.com
 wpmedia.tealium.com
 www-static.ripe.net
+wwwfile.realtek.com
 +.aayinltcs.arduino.cc
 appassets.mvtdev.com
 apps.bazaarvoice.com
