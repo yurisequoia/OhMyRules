@@ -1,5 +1,5 @@
-# Last Update: 2026-12-27 10:44:12 CST
-# Total Rules: 3617
+# Last Update: 2026-12-29 12:48:31 CST
+# Total Rules: 3618
 DOMAIN-SUFFIX,fast.com
 DOMAIN,fastme.ir
 DOMAIN-SUFFIX,nperf.net
@@ -147,6 +147,7 @@ DOMAIN,sp.tulipgroup.io
 DOMAIN,sp1.atcc-gns.net
 DOMAIN,sp1.ecolink.coop
 DOMAIN,sp1.vlink.net.br
+DOMAIN,sp1.vmofiber.com
 DOMAIN,sp3.atcc-gns.net
 DOMAIN,sp7.atcc-gns.net
 DOMAIN,speed.fiber23.it
