@@ -1,5 +1,5 @@
-# Last Update: 2026-12-30 11:39:32 CST
-# Total Rules: 469
+# Last Update: 2026-12-31 11:48:18 CST
+# Total Rules: 470
 DOMAIN,account-cn.alibabacloud.com
 DOMAIN,api.alibabacloud.com
 DOMAIN,cn.alibabacloud.com
@@ -212,6 +212,7 @@ DOMAIN-SUFFIX,dratio.com
 DOMAIN-SUFFIX,dualstack-logs.amap.com
 DOMAIN-SUFFIX,duanqu.com
 DOMAIN-SUFFIX,e.stat.ykimg.com
+DOMAIN-SUFFIX,effirst.com
 DOMAIN-SUFFIX,ele.me
 DOMAIN-SUFFIX,ele.to
 DOMAIN-SUFFIX,eleme.cn

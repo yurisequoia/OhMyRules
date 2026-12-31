@@ -1,5 +1,5 @@
-# Last Update: 2026-12-28 11:06:44 CST
-# Total Rules: 140
+# Last Update: 2026-12-31 11:48:18 CST
+# Total Rules: 145
 DOMAIN-SUFFIX,acfun.cn
 DOMAIN-SUFFIX,hitv.com
 DOMAIN-SUFFIX,hycdn.cn
@@ -18,6 +18,8 @@ DOMAIN-SUFFIX,123865.com
 DOMAIN-SUFFIX,alicdn.com
 DOMAIN-SUFFIX,cmvideo.cn
 DOMAIN-SUFFIX,goproxy.cn
+DOMAIN-SUFFIX,huazhu.com
+DOMAIN-SUFFIX,hworld.com
 DOMAIN-SUFFIX,qhimgs.com
 DOMAIN-SUFFIX,qhres2.com
 DOMAIN-SUFFIX,sinaimg.cn
@@ -54,6 +56,7 @@ DOMAIN-SUFFIX,nosdn.127.net
 DOMAIN-SUFFIX,wmsjsteam.com
 DOMAIN-SUFFIX,baishancdnx.cn
 DOMAIN-SUFFIX,hihonorcdn.com
+DOMAIN-SUFFIX,hypergryph.com
 DOMAIN,lv.queniujq.cn
 DOMAIN-SUFFIX,mesu.apple.com
 DOMAIN,ntp.aliyun.com
@@ -74,6 +77,7 @@ DOMAIN-SUFFIX,oscdn.apple.com
 DOMAIN-SUFFIX,res.netease.com
 DOMAIN-SUFFIX,steam.ksyna.com
 DOMAIN-SUFFIX,swcdn.apple.com
+DOMAIN,api.deepseek.com
 DOMAIN-SUFFIX,steam.clngaa.com
 DOMAIN-SUFFIX,swdist.apple.com
 DOMAIN-SUFFIX,alipayobjects.com
@@ -81,6 +85,7 @@ DOMAIN-SUFFIX,cloud.tencent.com
 DOMAIN-SUFFIX,dl.bscstorage.net
 DOMAIN-SUFFIX,fp.ps.netease.com
 DOMAIN-SUFFIX,pphimalayanrt.com
+DOMAIN-SUFFIX,servicewechat.com
 DOMAIN,app.jianguoyun.com
 DOMAIN-SUFFIX,appldnld.apple.com
 DOMAIN-SUFFIX,dl.pinyuncloud.com
