@@ -1,5 +1,5 @@
-# Last Update: 2026-12-26 14:07:12 CST
-# Total Rules: 25
+# Last Update: 2027-01-02 11:37:31 CST
+# Total Rules: 29
 DOMAIN-SUFFIX,me.com
 DOMAIN-SUFFIX,apple.co
 DOMAIN-SUFFIX,apple.com
@@ -25,3 +25,7 @@ PROCESS-NAME,findmydevice-user-agent
 PROCESS-NAME,fmfd
 PROCESS-NAME,mapspushd
 IP-CIDR,17.0.0.0/8,no-resolve
+IP-CIDR6,2403:300:a42::/48,no-resolve
+IP-CIDR6,2403:300:a51::/48,no-resolve
+IP-CIDR6,2620:149:a44::/48,no-resolve
+IP-CIDR6,2a01:b740:a42::/48,no-resolve
